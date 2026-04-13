@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Декодер кодов маркировки "Честный ЗНАК" (с поддержкой GS для DataMatrix)</title>
+    <link rel="stylesheet" href="styles.css"></link>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Декодер кодов маркировки</h1>
+            <p>Base64 → читаемый формат с сохранением GS-разделителей для DataMatrix</p>
+        </div>
+        
+        <div class="content">
+            <div class="info-banner">
+                <strong>📌 Важно для DataMatrix:</strong> Символы GS (ASCII 29) сохраняются в экспортируемом файле. 
+                При визуальном отображении в таблице они заменяются на <code>[GS]</code>, но при скачивании Excel вы получаете оригинальную строку с байтами GS, готовую для печати этикеток.
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📂</div>
+                <div>Нажмите или перетащите файл Excel (.xlsx, .xls)</div>
+                <div class="file-info" id="fileInfo">Файл не выбран</div>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+            </div>
+            
+            <div class="controls">
+                <button id="processBtn" disabled>🔄 Декодировать коды</button>
+                <button id="downloadBtn" class="btn-secondary" disabled>📥 Скачать Excel (с GS для DataMatrix)</button>
+                <button id="clearBtn" class="btn-danger">🗑️ Очистить таблицу</button>
+            </div>
+            
+            <div class="stats" id="stats" style="display: none;">
+                <div class="stat">
+                    <span class="stat-label">Всего строк</span>
+                    <span class="stat-value" id="totalRows">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Успешно декодировано</span>
+                    <span class="stat-value" id="successCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Ошибок</span>
+                    <span class="stat-value" id="errorCount">0</span>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Исходный код (Base64)</th>
+                            <th>Декодированный код (визуализация)</th>
+                            <th>Оригинал с GS (для печати)</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #a0aec0;">
+                                Загрузите Excel-файл для начала работы
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="export-note">
+                💡 <strong>Подсказка:</strong> Скачанный Excel-файл содержит оригинальную строку с символами GS (ASCII 29), 
+                которая полностью готова для печати DataMatrix-этикеток. В таблице выше для удобства чтения GS отображается как <strong>[GS]</strong>.
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
